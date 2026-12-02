@@ -15,8 +15,10 @@
           <a href="/organizations/<%= project.organization_id %>"><%= project.organization_name %></a>
        </p>
 
-       <p><a href="/edit-project/<%= project.project_id %>">Edit this Project</a></p>
-       <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
+       <% if (isAdmin) { %>
+           <p><a href="/edit-project/<%= project.project_id %>">Edit this Project</a></p>
+           <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
+       <% } %>
 
    </main>
 
