@@ -1,7 +1,8 @@
 // Import any needed model functions
 import { getUpcomingProjects, getProjectDetails, createProject, updateProject } from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
-import { getAllOrganizations } from '../models/organizations.js';   
+import { getAllOrganizations } from '../models/organizations.js';
+import { addVolunteer, removeVolunteer, isUserVolunteering } from '../models/volunteers.js';
 import { body, validationResult } from 'express-validator';
 
 
@@ -39,7 +40,15 @@ const showProjectDetailsPage = async (req, res) => {
     const id = req.params.id;
     const project = await getProjectDetails(id);
     const categories = await getCategoriesByProjectId(id);
-    res.render('project', { title: project.title, project, categories });
+
+    // Determine whether a logged-in user is already volunteering for this project
+    const isLoggedIn = Boolean(req.session.user);
+    let isVolunteering = false;
+    if (isLoggedIn) {
+        isVolunteering = await isUserVolunteering(req.session.user.user_id, id);
+    }
+
+    res.render('project', { title: project.title, project, categories, isLoggedIn, isVolunteering });
 };
 
 const showNewProjectForm = async (req, res) => {
@@ -110,5 +119,37 @@ const processEditProjectForm = async (req, res) => {
     }
 }
 
+const processVolunteer = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    try {
+        await addVolunteer(userId, projectId);
+        req.flash('success', 'You are now volunteering for this project!');
+    } catch (error) {
+        console.error('Error adding volunteer:', error);
+        req.flash('error', 'There was an error signing you up as a volunteer.');
+    }
+
+    res.redirect(`/projects/${projectId}`);
+}
+
+const processRemoveVolunteer = async (req, res) => {
+    const projectId = req.params.id;
+    const userId = req.session.user.user_id;
+
+    try {
+        await removeVolunteer(userId, projectId);
+        req.flash('success', 'You have been removed as a volunteer for this project.');
+    } catch (error) {
+        console.error('Error removing volunteer:', error);
+        req.flash('error', 'There was an error removing you as a volunteer.');
+    }
+
+    // Come back to the project page, or to the dashboard if that's where the request came from
+    const redirectTo = req.body.redirectTo || `/projects/${projectId}`;
+    res.redirect(redirectTo);
+}
+
 // Export any controller functions
-export { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation, showEditProjectForm, processEditProjectForm };
+export { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, projectValidation, showEditProjectForm, processEditProjectForm, processVolunteer, processRemoveVolunteer };

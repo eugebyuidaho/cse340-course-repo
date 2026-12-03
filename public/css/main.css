@@ -192,3 +192,89 @@ footer p {
     background-color: #d1ecf1;
     border-color: #bee5eb;
 }
+
+/* =====  (volunteer) ===== */
+.btn {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Main button: volunteer */
+.btn-volunteer {
+    background-color: var(--bordo);
+    color: var(--blanco-mate);
+    border-color: var(--bordo);
+}
+
+.btn-volunteer:hover,
+.btn-volunteer:focus {
+    background-color: var(--bordo-oscuro);
+    border-color: var(--dorado);
+}
+
+/* Secondary button: remove volunteer */
+.btn-remove {
+    background-color: transparent;
+    color: var(--bordo);
+    border-color: var(--bordo);
+}
+
+.btn-remove:hover,
+.btn-remove:focus {
+    background-color: var(--bordo);
+    color: var(--blanco-mate);
+}
+
+/* Small button variant */
+.btn-small {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.9rem;
+}
+
+/* ===== Volunteer action buttons (dashboard) ===== */
+.volunteer-action {
+    margin-top: 1.5rem;
+}
+
+.volunteer-status {
+    display: inline-block;
+    background-color: var(--blanco-mate);
+    color: var(--bordo);
+    font-weight: bold;
+    border: 1px solid var(--dorado);
+    border-left: 4px solid var(--dorado);
+    padding: 0.6rem 1rem;
+    border-radius: 0 4px 4px 0;
+}
+
+/* ===== Volunteer list styles (dashboard) ===== */
+.volunteer-list .project-meta {
+    color: var(--texto);
+    font-size: 0.95rem;
+}
+
+.volunteer-list a {
+    color: var(--bordo);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.volunteer-list a:hover,
+.volunteer-list a:focus {
+    text-decoration: underline;
+    color: var(--bordo-oscuro);
+}
+
+/* Remove form alignment */
+.volunteer-list .volunteer-remove-form {
+    margin-left: auto;
+}

@@ -110,3 +110,11 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- ========================================
+-- Project–Volunteer junction table (many-to-many)
+-- ========================================
+CREATE TABLE project_volunteer (
+    user_id INTEGER NOT NULL REFERENCES users(user_id),
+    project_id INTEGER NOT NULL REFERENCES project(project_id),
+    PRIMARY KEY (user_id, project_id)
+);
